@@ -66,7 +66,7 @@ pub fn fill_polygon(framebuffer: &mut Framebuffer, points: &[Vector2]) {
             let pi = points[i];
             let pj = points[j];
 
-            if (pi.y as i32 < y && pj.y as i32 >= y) || (pj.y as i32 < y && pi.y as i32 >= y) {
+            if ((pi.y as i32) < y && (pj.y as i32) >= y) || ((pj.y as i32) < y && (pi.y as i32) >= y) {
                 let x = pi.x + (y as f32 - pi.y) / (pj.y - pi.y) * (pj.x - pi.x);
                 nodes.push(x as i32);
             }
