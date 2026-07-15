@@ -54,4 +54,23 @@ fn main() {
     // Guardar polígono 2
     framebuffer.render_to_file("out2.bmp");
     println!("Polígono 2 renderizado y guardado en out2.bmp");
+
+    // Polígono 3
+    let polygon3 = vec![
+        Vector2::new(377.0, 249.0),
+        Vector2::new(411.0, 197.0),
+        Vector2::new(436.0, 249.0),
+    ];
+
+    // Relleno: Rojo
+    framebuffer.set_current_color(Color::RED);
+    fill_polygon(&mut framebuffer, &polygon3);
+
+    // Orilla: Blanca (Por encima)
+    framebuffer.set_current_color(Color::WHITE);
+    draw_polygon(&mut framebuffer, &polygon3);
+
+    // Guardar polígono 2
+    framebuffer.render_to_file("out3.bmp");
+    println!("Polígono 2 renderizado y guardado en out3.bmp");
 }
