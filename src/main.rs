@@ -31,10 +31,6 @@ fn main() {
     framebuffer.set_current_color(Color::WHITE);
     draw_polygon(&mut framebuffer, &polygon1);
 
-    // Guardar polígono 1
-    framebuffer.render_to_file("out.bmp");
-    println!("Polígono 1 renderizado y guardado en out.bmp");
-
     // Polígono 2
     let polygon2 = vec![
         Vector2::new(321.0, 335.0),
@@ -51,10 +47,6 @@ fn main() {
     framebuffer.set_current_color(Color::WHITE);
     draw_polygon(&mut framebuffer, &polygon2);
 
-    // Guardar polígono 2
-    framebuffer.render_to_file("out2.bmp");
-    println!("Polígono 2 renderizado y guardado en out2.bmp");
-
     // Polígono 3
     let polygon3 = vec![
         Vector2::new(377.0, 249.0),
@@ -69,10 +61,6 @@ fn main() {
     // Orilla: Blanca (Por encima)
     framebuffer.set_current_color(Color::WHITE);
     draw_polygon(&mut framebuffer, &polygon3);
-
-    // Guardar polígono 3
-    framebuffer.render_to_file("out3.bmp");
-    println!("Polígono 3 renderizado y guardado en out3.bmp");
 
     // Polígono 4
     let polygon4 = vec![
@@ -104,10 +92,6 @@ fn main() {
     framebuffer.set_current_color(Color::WHITE);
     draw_polygon(&mut framebuffer, &polygon4);
 
-    // Guardar polígono 4
-    framebuffer.render_to_file("out4.bmp");
-    println!("Polígono 4 renderizado y guardado en out4.bmp");
-
     // Polígono 5
     let polygon5 = vec![
         Vector2::new(682.0, 175.0),
@@ -120,11 +104,11 @@ fn main() {
     framebuffer.set_current_color(Color::BLACK);
     fill_polygon(&mut framebuffer, &polygon5);
 
-    // Orilla: Negra (Por encima)
-    framebuffer.set_current_color(Color::BLACK);
+    // Orilla: Blanca (Por encima para que se note)
+    framebuffer.set_current_color(Color::WHITE);
     draw_polygon(&mut framebuffer, &polygon5);
 
-    // Guardar polígono 5
-    framebuffer.render_to_file("out5.bmp");
-    println!("Polígono 5 renderizado y guardado en out5.bmp");
+    // Guardar polígonos
+    framebuffer.render_to_file("out.bmp");
+    println!("Polígonos renderizados y guardados en out.bmp");
 }
